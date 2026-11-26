@@ -660,7 +660,7 @@ function formatDate(v){
 function setPreview(id, val){
   var el = $("p-" + id);
   if(val){ el.textContent = val; el.classList.remove("empty"); }
-  else   { el.textContent = "—";  el.classList.add("empty"); }
+  else   { el.textContent = "";  el.classList.add("empty"); }
 }
 
 function selectedDeptKey(){ return $("dept").value; }
@@ -846,7 +846,7 @@ function getDownloads(){
   return dlPromise;
 }
 
-function dash(v){ return (v && String(v).trim()) ? String(v).trim() : "\u2014"; }
+function cleanValue(v){ return (v && String(v).trim()) ? String(v).trim() : ""; }
 
 function buildPdf(){
   var L = docLabels();
@@ -878,9 +878,10 @@ function buildPdf(){
     doc.text(label, M, yy);
     var lwid = doc.getTextWidth(label + " ");
     doc.setFont("times", "normal");
-    var lines = doc.splitTextToSize(dash(value), inner - lwid);
+    var text = cleanValue(value);
+    var lines = text ? doc.splitTextToSize(text, inner - lwid) : [];
     lines.forEach(function(l, i){ doc.text(l, M + lwid, yy + 6 * i); });
-    return yy + 6 * lines.length + 1;
+    return yy + 6 * Math.max(lines.length, 1) + 1;
   }
 
   function centerPair(label, value, yy){
@@ -888,11 +889,11 @@ function buildPdf(){
     var l = label + " ";
     var lwid = doc.getTextWidth(l);
     doc.setFont("times", "normal");
-    var v = dash(value);
+    var v = cleanValue(value);
     var vwid = doc.getTextWidth(v);
     var x = cx - (lwid + vwid) / 2;
     doc.setFont("times", "bold"); doc.text(l, x, yy);
-    doc.setFont("times", "normal"); doc.text(v, x + lwid, yy);
+    if(v){ doc.setFont("times", "normal"); doc.text(v, x + lwid, yy); }
     return yy + 7;
   }
 
@@ -910,8 +911,8 @@ function buildPdf(){
   }
   function centerLine(label, value, yy){
     doc.setFont("times", "normal"); doc.setFontSize(12);
-    var s = (label ? label + " " : "") + dash(value);
-    doc.text(s, cx, yy, { align: "center" });
+    var s = (label ? label + " " : "") + cleanValue(value);
+    if(s.trim()){ doc.text(s, cx, yy, { align: "center" }); }
     return yy + 6;
   }
 
@@ -935,13 +936,15 @@ function buildPdf(){
   doc.text(perfLabel, M, dateY);
   var perfLabelWidth = doc.getTextWidth(perfLabel);
   doc.setFont("times", "normal");
-  doc.text(dash(formatDate($("perf").value)), M + perfLabelWidth, dateY);
+  var perf = cleanValue(formatDate($("perf").value));
+  if(perf){ doc.text(perf, M + perfLabelWidth, dateY); }
   doc.setFont("times", "bold");
   var subLabel = "Date of Submission: ";
   doc.text(subLabel, M, dateY + 7);
   var subLabelWidth = doc.getTextWidth(subLabel);
   doc.setFont("times", "normal");
-  doc.text(dash(formatDate($("sub").value)), M + subLabelWidth, dateY + 7);
+  var sub = cleanValue(formatDate($("sub").value));
+  if(sub){ doc.text(sub, M + subLabelWidth, dateY + 7); }
 
   return doc;
 }
