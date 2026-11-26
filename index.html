@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IUBAT Lab Report Cover Page Generator</title>
+<style>
+:root{--bg:#f4f5f7;--card:#ffffff;--text:#1d1f24;--muted:#6b7280;--accent:#2563eb;--border:#d1d5db}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#111318;--card:#1b1e25;--text:#e8eaed;--muted:#9aa0a6;--accent:#60a5fa;--border:#333845}}
+:root[data-theme="dark"]{--bg:#111318;--card:#1b1e25;--text:#e8eaed;--muted:#9aa0a6;--accent:#60a5fa;--border:#333845}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text);padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){.wrap{grid-template-columns:360px 1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+h1{font-size:1.15rem;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 8px}
+h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:16px 0 4px}
+label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{margin-top:14px;padding:11px 14px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;cursor:pointer;width:100%}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);margin-top:8px}
+.hint{font-size:.75rem;color:var(--muted);margin-top:4px}
+.dwrap{position:relative}
+.dwrap input{padding-right:42px}
+.dbtn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:auto;margin:0;padding:4px 8px;background:transparent;color:var(--text);border:0;font-size:1rem;cursor:pointer}
+.pick{position:absolute;right:0;top:0;width:42px;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
+.sug{margin-top:4px;max-height:200px;overflow:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+.sug:empty{display:none}
+.sug div{padding:8px 10px;cursor:pointer;font-size:.9rem;border-bottom:1px solid var(--border)}
+.sug div:last-child{border-bottom:0}
+.sug div:hover{background:var(--border)}
+.sug small{color:var(--muted);display:block;font-size:.75rem}
+
+/* A4 preview page */
+.page{background:#fff;color:#111;width:100%;max-width:560px;aspect-ratio:210/297;margin:0 auto;padding:8% 9%;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.18);font-family:"Times New Roman","Noto Serif Bengali",serif;overflow:hidden;font-size:clamp(9px,2.2vw,15px)}
+.logo{width:22%;max-width:110px;height:auto;margin-top:2%}
+.uni{margin-top:3%;font-size:1.05em;font-weight:bold;line-height:1.3}
+.rtitle{margin-top:6%;font-size:1.25em;font-weight:bold}
+.expblock{width:100%;text-align:left;margin-top:5%;line-height:1.6;font-size:1em}
+.expblock b{font-weight:bold}
+.line{margin-top:1.6%;font-size:1em;text-align:center}
+.line b{font-weight:bold}
+.block{margin-top:4%;font-size:1em;line-height:1.55}
+.block .hd{font-weight:bold}
+.dates{margin-top:auto;width:100%;text-align:left;font-size:1em;line-height:1.7}
+.dates b{font-weight:bold}
+.empty{color:#9ca3af}
+
+/* colour mode */
+.page.color .uni,.page.color .rtitle{color:#1e3a8a}
+.page.bw .uni,.page.bw .rtitle{color:#000}
+.page.bw .logo{filter:grayscale(100%) contrast(120%)}
+
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff;padding:0}
+  .controls{display:none!important}
+  .wrap{display:block;max-width:none}
+  .page{width:210mm;height:297mm;max-width:none;aspect-ratio:auto;box-shadow:none;margin:0;padding:20mm 22mm;font-size:12pt}
+  .logo{width:28mm}
+  .uni{font-size:13pt}
+  .rtitle{font-size:16pt}
+  .line,.block,.dates,.expblock{font-size:12pt}
+  .page.color .logo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ===== Mobile ===== */
+@media (max-width:600px){
+  html{-webkit-text-size-adjust:100%}
+  body{padding:10px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .wrap{gap:12px}
+  .card{padding:14px;border-radius:10px}
+  h1{font-size:1.05rem}
+  h2{margin-top:14px}
+  /* 16px font stops iOS Safari from zooming in when a field is tapped */
+  input,select{font-size:16px;padding:11px 10px;min-height:44px}
+  .row{grid-template-columns:1fr}
+  button{min-height:46px;font-size:1rem}
+  button.ghost{margin-top:8px}
+  .sug div{padding:12px 10px}
+  .page{font-size:11px;padding:7% 8%}
+  /* keep the Save as PDF button reachable while scrolling the form */
+  #printBtn{position:sticky;bottom:8px;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+}
+@media (max-width:360px){
+  .page{font-size:10px}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card controls">
+    <h1>Lab Report Cover Page</h1>
+    <p class="sub">Fill in the details, check the preview, then print or save as PDF.</p>
+
+    <h2>Output</h2>
+    <label for="docType">Document type</label>
+    <select id="docType">
+      <option value="lab">Lab Report</option>
+      <option value="assign">Assignment</option>
+    </select>
+    <label for="colorMode">PDF colour mode</label>
+    <select id="colorMode">
+      <option value="color">Colorful</option>
+      <option value="bw">Black &amp; White</option>
+    </select>
+
+    <h2>Department &amp; Course</h2>
+    <label for="dept">Department</label>
+    <select id="dept"></select>
+    <label for="code">Course code (type to search)</label>
+    <input id="code" placeholder="e.g. MEC 391" autocomplete="off">
+    <div id="codeSug" class="sug"></div>
+    <datalist id="codeList"></datalist>
+    <div class="hint">Matching courses will appear. The title fills in automatically.</div>
+    <label for="course">Course title</label>
+    <input id="course" placeholder="Course title">
+
+    <h2>Experiment</h2>
+    <div class="row">
+      <div><label for="expNo">Experiment no.</label><input id="expNo" placeholder="e.g. 02"></div>
+      <div><label for="perf">Date of performance</label><input id="perf" type="date"></div>
+    </div>
+    <label for="expName">Experiment name</label>
+    <input id="expName" placeholder="e.g. Determination of diameter of a wire using screw gauge">
+    <label for="sub">Date of submission</label>
+    <input id="sub" type="date">
+
+    <h2>Submitted by</h2>
+    <label for="name">Name</label>
+    <input id="name" placeholder="e.g. Md. Rashed Mia">
+    <div class="row">
+      <div><label for="sid">ID</label><input id="sid" placeholder="e.g. 26205033"></div>
+      <div><label for="section">Section</label><input id="section" placeholder="e.g. A"></div>
+    </div>
+    <label for="program">Program</label>
+    <select id="program">
+      <option value="">-- Select program --</option>
+      <option>MBA</option>
+      <option>MPH</option>
+      <option>MSc in CSE</option>
+      <option>MSc in CE</option>
+      <option>BCSE</option>
+      <option>BSCE</option>
+      <option>BSME</option>
+      <option>BEEE</option>
+      <option>BBA</option>
+      <option>BSAg</option>
+      <option>BATHM</option>
+      <option>BAEcon</option>
+      <option>BSN</option>
+      <option>BA in English</option>
+    </select>
+
+    <h2>Submitted to</h2>
+    <label for="teacher">Teacher name</label>
+    <input id="teacher" placeholder="Type a name to see suggestions" autocomplete="off">
+    <div id="teacherSug" class="sug"></div>
+    <datalist id="teacherList"></datalist>
+    <div class="hint">Department and designation fill in when you pick a name. You can edit them.</div>
+    <label for="tdesig">Designation</label>
+    <input id="tdesig" placeholder="Designation (auto-filled)">
+
+    <button id="printBtn">Save as PDF</button>
+    <button id="resetBtn" class="ghost">Reset</button>
+  </div>
+
+  <div class="card">
+    <div class="page color" id="page">
+      <img class="logo" src="data:image/jpeg;base64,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" alt="IUBAT logo">
+      <div class="uni">IUBAT - International University of Business Agriculture and Technology</div>
+
+      <div class="rtitle" id="p-rtitle">Lab Report</div>
+
+      <div class="expblock">
+        <div><b id="l-no">Experiment No:</b> <span id="p-expNo" class="empty"></span></div>
+        <div><b id="l-name">Experiment Name:</b> <span id="p-expName" class="empty"></span></div>
+      </div>
+
+      <div class="line"><b>Course Title:</b> <span id="p-course" class="empty"></span></div>
+      <div class="line"><b>Course Code:</b> <span id="p-code" class="empty"></span></div>
+
+      <div class="block">
+        <div class="hd">Submitted By:</div>
+        <div>Name: <span id="p-name" class="empty"></span></div>
+        <div>ID: <span id="p-sid" class="empty"></span></div>
+        <div>Section: <span id="p-section" class="empty"></span></div>
+        <div>Program: <span id="p-program" class="empty"></span></div>
+      </div>
+
+      <div class="block">
+        <div class="hd">Submitted To:</div>
+        <div><span id="p-teacher" class="empty"></span></div>
+        <div><span id="p-tdesig" class="empty"></span></div>
+        <div><span id="p-dept" class="empty"></span></div>
+      </div>
+
+      <div class="dates">
+        <div><b>Date of Performance:</b> <span id="p-perf" class="empty"></span></div>
+        <div><b>Date of Submission:</b> <span id="p-sub" class="empty"></span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ===== DATA ===== */
+// dept: EEE / MEC / PHY (teacher's department). Course dept: EEE, MEC, or COMMON (shown for every department).
+var DEPARTMENTS = [
+  { key: "CSE", name: "Department of Computer Science and Engineering (CSE)" },
+  { key: "EEE", name: "Department of Electrical and Electronic Engineering (EEE)" },
+  { key: "CE", name: "Department of Civil Engineering (CE)" },
+  { key: "MEC", name: "Department of Mechanical Engineering (MEC)" },
+  { key: "CBA", name: "College of Business Administration (CBA)" },
+  { key: "CAAS", name: "College of Agricultural Sciences (CAAS)" },
+  { key: "CTHM", name: "College of Tourism and Hospitality Management (CTHM)" },
+  { key: "ECO", name: "Department of Economics" },
+  { key: "PHY", name: "Department of Physics (CAAS)" },
+  { key: "CHM", name: "Department of Chemistry" },
+  { key: "SOC", name: "Department of Social Sciences" },
+  { key: "MATH", name: "Department of Quantitative Sciences (Mathematics)" },
+  { key: "ENG", name: "Department of English" },
+  { key: "ENV", name: "Department of Environmental Science" }
+];
+
+// Faculty: "Name|DEPT_KEY". Typing a name in "Submitted To" auto-selects its department.
+var FACULTY_LIST = [
+  "Prof Dr Utpal Kanti Das|CSE|Professor & Dean, Chair IUBAT School of Computer Science and Engineering",
+  "Dr Abhijit Saha|CSE|Professor & Coordinator of the Master's Program",
+  "Dr. Rashedul Islam|CSE|Associate Professor & Coordinator",
+  "Shahinur Alam|CSE|Assistant Professor & Coordinator",
+  "Prof Dr Ehteshamul Haque|CSE|Professor",
+  "Md Alamgir Bhuyan|CSE|Associate Professor & Director (ICT Center)",
+  "Dr. Ishtiak Al Mamoon|CSE|Associate Professor",
+  "Dr. Abdul Awal|CSE|Associate Professor",
+  "Krishna Das|CSE|Associate Professor",
+  "Arifa Tur Rahman|CSE|Associate Professor",
+  "Dr. Md Alomgir Hossain|CSE|Associate Professor",
+  "Ferdaus Anam Jibon|CSE|Associate Professor",
+  "Saidur Rahman|CSE|Assistant Professor",
+  "Dr. Md. Shafenoor Amin|CSE|Assistant Professor",
+  "Rubayea Ferdows|CSE|Assistant Professor",
+  "M M Rakibul Hasan|CSE|Assistant Professor",
+  "Toyeer-E-Ferdous|CSE|Assistant Professor",
+  "Dr. Md. Golam Morshed|CSE|Assistant Professor",
+  "Dr. Sujan Chandra Roy|CSE|Semester Faculty",
+  "Tanzina Tasnim Bithi|CSE|Assistant Professor",
+  "Suhala Lamia|CSE|Assistant Professor",
+  "Md. Alamin Talukder|CSE|Assistant Professor",
+  "Mousumi Ahmed Mimi|CSE|Assistant Professor",
+  "Nusrath Tabassum|CSE|Senior Lecturer",
+  "Ms. Moumitu Tasnim|CSE|Senior Lecturer",
+  "Md. Hasibul Islam|CSE|Senior Lecturer",
+  "Engr. A.S.M. Shakil Ahamed|CSE|Senior Lecturer",
+  "Jabunnesa Jahan Sara|CSE|Lecturer",
+  "D.M Arif Afsar|CSE|Lecturer",
+  "Faniyam Maria Mansia|CSE|Lecturer",
+  "Md. Rawnak Saif Adib|CSE|Lecturer",
+  "Md. Nazir Ahmed|CSE|Lecturer",
+  "Md. Asif Hossain|CSE|Lecturer",
+  "Mahedi Hasan|CSE|Lecturer",
+  "Suzad Mohammad|CSE|Lecturer",
+  "Snaholata Mondal|CSE|Lecturer",
+  "Jubair Ahmed Nabin|CSE|Lecturer",
+  "Jannatul Ferdous|CSE|Lecturer",
+  "Naeem Mia|CSE|Lecturer",
+  "Afsana Akter Lija|CSE|Lecturer",
+  "Dipta Mohon Das|CSE|Lecturer",
+  "Kashfi Shormita Kushal|CSE|Lecturer",
+  "Fahim Shakil Tamim|CSE|Lecturer",
+  "Abdullah Mohammad Sakib|CSE|Lecturer",
+  "Md. Masud Rana|CSE|Lecturer",
+  "Anamika Rani Nath|CSE|Lecturer",
+  "Rafiqul Islam Munna|CSE|Lecturer",
+  "Kazi Johir Raihan Suny|CSE|Lecturer",
+  "Sheekar Banerjee|CSE|Lecturer",
+  "Md. Min Khayer|CSE|Lecturer",
+  "Avijit Biswas|CSE|Lecturer",
+  "Sajia Bintea Jahangir|CSE|Lecturer",
+  "S M Rifatur Rana|CSE|Lecturer",
+  "Shahriar Raj|CSE|Lecturer",
+  "Md. Faihaj Alam Topu|CSE|Lecturer",
+  "Saha Kuljit Shantanu|CSE|Lecturer",
+  "Asad Bin Shahid Mahin|CSE|Lecturer",
+  "Md. Khairul Islam|CSE|Lecturer",
+  "Md. Sakif Alam|CSE|Lecturer",
+  "Momtazul Arefin Labib|CSE|Lecturer",
+
+  "Dr Raton Kumar Nondy|EEE|Professor & Chair",
+  "Dr. Khadiza Akter|EEE|Associate Professor & Coordinator",
+  "Prof Dr Md Aziz ul Huq|EEE|Professor",
+  "Dr Bishwajit Saha|EEE|Professor & OBE Coordinator",
+  "Engr. Md Abul Bashar|EEE|Associate Professor",
+  "Dr Khandaker Md Raisul Amin|EEE|Associate Professor",
+  "Dr. AKM Alamgir|EEE|Associate Professor",
+  "Dr. Md. Moniruzzaman|EEE|Associate Professor",
+  "Dr. Md. Shouquat Hossain|EEE|Associate Professor",
+  "Murad Kabir Nipun|EEE|Associate Professor",
+  "Dr Tawfikur Rahman|EEE|Assistant Professor",
+  "Suman Chowdhury|EEE|Assistant Professor",
+  "Md. Kamruzzaman|EEE|Lecturer",
+  "Habib Mohammad|EEE|Lecturer",
+  "Asikul Islam Asik|EEE|Lecturer",
+  "Takbir Al Qavi|EEE|Lecturer",
+  "Maksudur Rahman Turzo|EEE|Lecturer",
+  "Md. Nakib|EEE|Lecturer",
+
+  "Dr. Md Monirul Islam|CE|Professor & Chair, Dept of Civil Engineering",
+  "Dr. Md. Foisal Haque (PEng, SEng)|CE|Associate Professor & Coordinator",
+  "Dr. Soumik Nafis Sadeek|CE|Assistant Professor & Coordinator of the Master's Program",
+  "Professor Dr. Md Abdul Halim|CE|Professor",
+  "Dr. Md Tarekh Rasul|CE|Professor",
+  "Dr. Suvash Chandra Paul|CE|Professor",
+  "Dr. Noor Md Sadiqul Hasan|CE|Professor",
+  "Dr. Saima Ali|CE|Professor",
+  "Professor Dr. Engr. Mohammad Abu Eusuf|CE|Professor",
+  "Dr. Muhammad Enamul Quadir|CE|Associate Professor",
+  "Engr. Md Anisur Rahman|CE|Associate Professor",
+  "Anisuzzaman Khan|CE|Assistant Professor & Student adviser",
+  "Md. Abdul Basit|CE|Assistant Professor and Coordinator (OBE)",
+  "Syeda Rezwana Jannat|CE|Assistant Professor",
+  "Mr Nahidul Islam|CE|Assistant Professor",
+  "Mohammad Osman Ghone|CE|Assistant Professor",
+  "Matiur Rahman Raju|CE|Assistant Professor",
+  "Rifat Sumona Mollik|CE|Assistant Professor",
+  "Mr Ishraq Tasnim Hossain|CE|Assistant Professor",
+  "Asma Ul Hosna|CE|Senior Lecturer",
+  "Md. Emdadul Haque|CE|Assistant Professor",
+  "Saif Ahmed Santo|CE|Assistant Professor",
+  "Mr. Farhan Fahad Tonmoy|CE|Lecturer",
+  "Md. Safwan Kabir Bhuiya|CE|Lecturer",
+  "Md. Hasibul Hassan|CE|Lecturer",
+  "Md. Mazidur Rahman|CE|Lecturer",
+  "Jamiul Fawayed Piyas|CE|Lecturer",
+
+  "Dr Dewan Muhammad Nuruzzaman|MEC|Professor & Dean College of Engineering and Technology, Chair Dept of Mechanical Engineering",
+  "Dr A. K. M. Parvez Iqbal|MEC|Professor & Coordinator",
+  "Prof Dr Engr A Z A Saifullah|MEC|Professor",
+  "Prof Engr. Abdul Wadud|MEC|Professor",
+  "Dr A. K. M. Solayman Hoque|MEC|Associate Professor",
+  "Dr A. K. M. Foysal Ahmed|MEC|Associate Professor",
+  "Dr Nayem Hossain|MEC|Associate Professor",
+  "Dr Sazzad-Bin-Sharif|MEC|Associate Professor",
+  "Arif Md Shahed Iqubal|MEC|Associate Professor",
+  "Dr Raza Moshwan|MEC|Associate Professor",
+  "Dr Debasish Sarker|MEC|Associate Professor",
+  "Dr Md Rakibuzzaman|MEC|Assistant Professor",
+  "Md. Shamim Rayhan|MEC|Assistant Professor",
+  "Drs. Zahid Ahsan|MEC|Assistant Professor",
+  "Sarfaraz Aziz|MEC|Senior Lecturer",
+  "Muhammad Ali Ayub Towhidi|MEC|Senior Lecturer",
+  "Ishtiaq Moksud|MEC|Lecturer",
+  "Md. Arafath Rahman Nishat|MEC|Lecturer",
+
+  "Dr. Mozaffar Alam Chowdhury|CBA|Professor & Dean CBA",
+  "Dr. Md. Nur-E-Alam Siddique|CBA|Assistant Professor & Coordinator of the MBA Program",
+  "Hasanuzzaman Tushar|CBA|Associate Professor & Coordinator of the BBA Program",
+  "Professor Dr. Abdur Rab|CBA|Professor",
+  "Dr. Khaled Shams Chisty|CBA|Professor",
+  "Dr. Sheikh Shamim Hasnain|CBA|Professor",
+  "Dr. Arif Rana|CBA|Professor",
+  "Abdullah Al Yousuf Khan|CBA|Associate Professor",
+  "Dr. Md. Moniruzzaman|CBA|Associate Professor",
+  "Swapan Kumar Saha|CBA|Associate Professor",
+  "Mohammad Kamruzzaman|CBA|Associate Professor",
+  "Zahir Rayhan Selim|CBA|Associate Professor",
+  "Dr. Md. Sohel Rana|CBA|Associate Professor",
+  "Dr. Mohammad Moshiur Rahman|CBA|Associate Professor",
+  "Dr. Md. Afzal Hossain|CBA|Associate Professor",
+  "Jamee Ahmad|CBA|Assistant Professor",
+  "Kazi Md. Fahim Ahmed|CBA|Assistant Professor",
+  "Shaikh Sabbir Ahmed Waliullah|CBA|Assistant Professor",
+  "Dr. Md. Shamim Hossain|CBA|Assistant Professor",
+  "Nayma Iftekhar|CBA|Assistant Professor",
+  "Dr. Sharmin Taskin|CBA|Assistant Professor",
+  "Hasan Moudud|CBA|Assistant Professor",
+  "Dr. Mominul Islam|CBA|Assistant Professor",
+  "Sunan Islam|CBA|Senior Lecturer",
+  "Kazi Mahmudul Islam|CBA|Senior Lecturer",
+  "Taslima Khatun|CBA|Lecturer",
+  "Dr. Thomas W. Garsombke|CBA|Adjunct Faculty",
+  "Dr Munir Hassan|CBA|Adjunct Faculty",
+  "Ershad Ali|CBA|Adjunct Faculty",
+
+  "Dr. Ismail Hossain|CAAS|Professor & Chair",
+  "Dr Mohammad Rezaul Karim|CAAS|Associate Professor & Coordinator",
+  "Dr Md. Shohidullah Miah|CAAS|Professor",
+  "Dr M A Sattar|CAAS|Professor (Special)",
+  "Professor Dr. Md. Ferdous Mondal|CAAS|Professor",
+  "Dr. Muhammad Salim|CAAS|Professor",
+  "Dr. A.J.M. Sirajul Karim|CAAS|Professor",
+  "Professor Dr. Md. Abdul Karim|CAAS|Professor",
+  "Dr Farjana Sultana|CAAS|Professor",
+  "Dr Shaila Sharmin|CAAS|Professor & Chair of Complaint Committee",
+  "Dr Fahim Ahmed|CAAS|Associate Professor",
+  "Dr. Babul Chandra Sarker|CAAS|Associate Professor",
+  "Dr. Md. Shafiqul Islam|CAAS|Associate Professor",
+  "Dr Abul Khair|CAAS|Assistant Professor",
+  "Dr Swapan Kumar Roy|CAAS|Assistant Professor",
+  "Dr Abu Yousuf Hossin|CAAS|Assistant Professor",
+  "Dr Shabur Talukder|CAAS|Assistant Professor",
+  "Dr. Sharmin Akter Chowdhury|CAAS|Assistant Professor",
+  "Dr. Syada Nizer Sultana|CAAS|Assistant Professor",
+  "Dr. Md. Ashraful Hoque|CAAS|Assistant Professor",
+  "Dr. Md. Nur A Alam Siddique|CAAS|Assistant Professor",
+  "Dr. Md. Syeeduzzaman Kamal|CAAS|Assistant Professor",
+  "Dr. Md. Shahin Iqbal|CAAS|Assistant Professor",
+  "Dr. Md. Sohrab Ali|CAAS|Assistant Professor",
+  "Dr. Md. Kamrul Hasan|CAAS|Assistant Professor",
+  "Dr. Sujon Kumar|CAAS|Assistant Professor",
+  "Dr. Md. Mosaraf Hossain|CAAS|Assistant Professor",
+  "S. M Rajiur Rahman|CAAS|Assistant Professor",
+  "Dr. Fatema Nasrin Jahan|CAAS|Assistant Professor",
+
+  "Dr. Mohammad Badruddoza Talukder|CTHM|Associate Professor & Chairman",
+  "Farzana Al Ferdous|CTHM|Associate Professor & Coordinator",
+  "Mohammad Abu Horaira|CTHM|Associate Professor & Sports Coordinator",
+  "Shaikh Ershad Hossain|CTHM|Associate Professor",
+  "Mohammad Mofasserul Islam|CTHM|Assistant Professor",
+  "Shafiqul Islam|CTHM|Assistant Professor",
+  "Sazzadur Rahman|CTHM|Lecturer",
+
+  "Dr. Golam Rasul|ECO|Professor & Chair",
+  "Sumaiya Nabi Khan|ECO|Lecturer",
+  "Md. Titu Miah|ECO|Lecturer",
+  "Oyshi Das|ECO|Lecturer",
+  "Md. Moudud Hasan Saikot|ECO|Lecturer",
+  "Chowdhury Amir Abdullah|ECO|Lecturer",
+
+  "Dr. Md Mahbubur Rahman|PHY|Professor & Coordinator",
+  "Zahirul Amin|PHY|Assistant Professor",
+  "Mohammad Hafizur Rahman Khan|PHY|Assistant Professor",
+  "F A Sabbir Ahamed|PHY|Assistant Professor",
+  "Imrose Jahan|PHY|Assistant Professor",
+  "Mst. Ummey Habiba Musfika|PHY|Lecturer",
+  "Mohaiminul Islam Nayeem|PHY|Lecturer",
+  "Tamal Chakrabarty|PHY|Lecturer",
+
+  "Dr Md Harun Ur Rashid|CHM|Professor & Coordinator",
+  "Prof Dr. Md Wahab Khan|CHM|Professor",
+  "Dr. Naima Sharmin|CHM|Associate Professor",
+  "Dr. Md. Jahidul Islam|CHM|Assistant Professor",
+  "Dr. Saiful Islam|CHM|Assistant Professor",
+  "Ajoy Kumer|CHM|Assistant Professor",
+  "Dr. Md. Abu Hanif|CHM|Assistant Professor",
+  "Mehedi Hasan|CHM|Lecturer",
+
+  "Dr. Farjana Hossain|SOC|Assistant Professor",
+  "Dr. Md. Shamsul Haque|SOC|Assistant Professor",
+  "Taslima Akter|SOC|Lecturer",
+  "Professor Selina Nargis|SOC|Treasurer & Director Administration",
+  "Roksana Parvin|SOC|Assistant Professor",
+  "Mallika De|SOC|Assistant Professor",
+  "Tahmina Nazneen|SOC|Lecturer",
+  "Mr. Arobindu Dash|SOC|Assistant Professor",
+  "Mr. Mahady Hasanh|SOC|Lecturer",
+  "Mehrin Mostafa Mumu|SOC|Lecturer & Psychological Counsellor",
+  "Md. Feroz Sharif|SOC|Lecturer",
+
+  "Dilip Kumar Das|MATH|Associate Professor & Coordinator",
+  "Dr. Rajib Lochan Das|MATH|Professor & Additional Director IQAC",
+  "Dr. Sajal Saha|MATH|Professor and Director, Miyan Research Institute",
+  "Dr. Mst Rashida Pervin|MATH|Associate Professor",
+  "Dr. Rehana Parvin|MATH|Associate Professor",
+  "Md Moksud Islam|MATH|Associate Professor",
+  "Dr. Md Shafiqul Islam|MATH|Associate Professor",
+  "Dr. Md Saiduzzaman|MATH|Associate Professor",
+  "Dr. Fatema Tuj Johora|MATH|Assistant Professor",
+  "Dr. Shahina Akter|MATH|Assistant Professor",
+  "B. M. Jewel Rana|MATH|Assistant Professor",
+  "Sadiya Akhter|MATH|Assistant Professor",
+  "Arnab Mukherjee|MATH|Lecturer",
+  "Sinthia Sobnom|MATH|Lecturer",
+  "Dr. Md . Moniruzzaman Bhuyan|MATH|Lecturer",
+  "Sadia Islam Rukaiya|MATH|Lecturer",
+  "Sajeeb Hossain|MATH|Lecturer",
+  "Abdullah Al Mamun|MATH|Lecturer",
+  "Torikul Islam|MATH|Lecturer",
+
+  "Dr Bijoy Lal Basu|ENG|Adjunct Faculty & Adviser",
+  "Abu Taher Mohammad Sirajul Alom|ENG|Associate Professor & Chair",
+  "Lulu-Al-Marzan|ENG|Assistant Professor & Coordinator (for the department)",
+  "Md Forhad Hossain|ENG|Associate Professor & Coordinator (for proficiency courses)",
+  "Prof. Dr Md Momtazur Rahman|ENG|Professor & Registrar",
+  "Wg Cdr Kazi Abdul Matin (Retd)|ENG|Professor (Special)",
+  "Md Kawsar Uddin|ENG|Associate Professor",
+  "Mohammad Sakar Mahmod|ENG|Associate Professor",
+  "Ariful Insan Emon|ENG|Associate Professor",
+  "Md Jashim Uddin|ENG|Associate Professor",
+  "Fawzia Yakub|ENG|Associate Professor",
+  "A K M Aminur Rashid|ENG|Assistant Professor",
+  "Habeeb Faruk Khan|ENG|Assistant Professor",
+  "Md Kawser Ahmed|ENG|Assistant Professor",
+  "Md. Nurul Haque|ENG|Assistant Professor",
+  "Md. Raihan-Bin-Shafiq|ENG|Assistant Professor",
+  "Kazi Imran Hossain|ENG|Assistant Professor",
+  "Sheikh Saifullah Ahmed|ENG|Senior Lecturer",
+  "Nusrat Farhana|ENG|Senior Lecturer",
+  "Mohammad Alamgir Sikder|ENG|Senior Lecturer",
+  "Ms. Nushat Khan|ENG|Lecturer",
+  "H M Nazmul Alam|ENG|Lecturer",
+  "Md. Zubair Rahman|ENG|Lecturer",
+  "Firoz Akanda|ENG|Lecturer",
+  "Mr. Raffat Arman Islam|ENG|Lecturer",
+  "Dilara Dilshad|ENG|Lecturer",
+  "Tasnia Talukder|ENG|Lecturer",
+  "Ms. Nashin Sayara|ENG|Lecturer",
+  "Maflufa Faiza Islam|ENG|Lecturer",
+  "Khadizatul Kobra|ENG|Lecturer",
+  "SK Sabbir Ahmed|ENG|Lecturer",
+  "Nowshin Tabassum|ENG|Lecturer",
+  "Shemonti Hasan|ENG|Lecturer",
+  "Ms. Rifat Sultana|ENG|Lecturer",
+  "Farenda Tasneem|ENG|Lecturer",
+  "Hasiba Mahmud|ENG|Lecturer",
+  "Tanha Bentea Zaman|ENG|Lecturer",
+  "Dr. Md Ataur Rahman|ENV|Professor",
+  "Dr. Md. Shafiqul Islam|ENV|Associate Professor",
+  "Dr M Rehan Dastagir|ENV|Associate Professor",
+  "Dr. Ferdous Ahmed|ENV|Associate Professor",
+  "Dr. Mariym Sultana Marry|ENV|Assistant Professor",
+  "Dr. Rimana Islam Papry|ENV|Assistant Professor",
+  "Dr. Momotaz|ENV|Assistant Professor"
+];
+
+var COURSE_LIST = [
+  "ART 102|Educational Planning|COMMON",
+  "ENG 101|Basic English Composition|COMMON",
+  "ENV 103|Environmental Science|COMMON",
+  "CSC 103|Fundamentals of Computer and Applications|COMMON",
+  "CSC 104|Computer Applications Lab|COMMON",
+  "CEN 120|Civil Engineering Drawing|EEE",
+  "ENG 102|English Comprehension and Speaking|COMMON",
+  "PHY 111|General Physics|COMMON",
+  "PHY 112|Physics Lab|COMMON",
+  "MEC 173|Introduction to Mechanical Engineering|EEE",
+  "MAT 147|Applied Calculus|COMMON",
+  "MAT 167|Calculus I|COMMON",
+  "CHM 115|General Chemistry|COMMON",
+  "CHM 116|Chemistry Lab|COMMON",
+  "CHM 117|General Chemistry|COMMON",
+  "CHM 118|General Chemistry Lab|COMMON",
+  "ART 204|Modern Living|COMMON",
+  "EEN 183|Circuit Analysis I|EEE",
+  "EEN 184|Circuit Analysis I Lab|EEE",
+  "PHY 121|Advanced Physics|COMMON",
+  "CSC 183|Programming C|COMMON",
+  "CSC 184|Programming C Lab|COMMON",
+  "MAT 197|Calculus II|COMMON",
+  "ENG 203|Advanced English Composition|COMMON",
+  "EEN 265|Electronic Circuit Analysis and Design I|EEE",
+  "EEN 266|Electronic Circuit Analysis and Design I Lab|EEE",
+  "ECO 101|Principles of Microeconomics|COMMON",
+  "PSY 105|General Psychology / Introduction to Philosophy|COMMON",
+  "PHI 114|General Psychology / Introduction to Philosophy|COMMON",
+  "MAT 219|Linear Algebra|COMMON",
+  "STA 240|Statistics|COMMON",
+  "EEN 225|Circuit Analysis II|EEE",
+  "EEN 226|Circuit Analysis II Lab|EEE",
+  "ART 202|Career Planning and Development-I|COMMON",
+  "MAT 237|Calculus III|COMMON",
+  "ENG 250|Public Speaking|COMMON",
+  "EEN 215|Engineering Ethics|EEE",
+  "EEN 257|Electrical Machines I|EEE",
+  "EEN 258|Electrical Machines I Lab|EEE",
+  "EEN 275|Electric and Magnetic Fields|EEE",
+  "ART 203|Career Planning and Development-II|COMMON",
+  "MAT 247|Numerical Analysis|COMMON",
+  "EEN 287|Electrical Machines II|EEE",
+  "EEN 288|Electrical Machines II Lab|EEE",
+  "EEN 315|Electronic Circuit Analysis and Design II|EEE",
+  "EEN 316|Electronic Circuit Analysis and Design II Lab|EEE",
+  "EEN 329|Digital Logic Design|EEE",
+  "EEN 330|Digital Logic Design Lab|EEE",
+  "EEN 303|Linear Circuits and Systems|EEE",
+  "EEN 347|Electrical Properties of Materials|EEE",
+  "EEN 348|Electrical Wiring and Estimation|EEE",
+  "EEN 373|Microprocessor Systems and Interfacing|EEE",
+  "EEN 374|Microprocessor Interfacing Lab|EEE",
+  "EEN 403|Digital Signal Processing|EEE",
+  "EEN 404|Digital Signal Processing Lab|EEE",
+  "EEN 361|Power Transmission and Distribution|EEE",
+  "EEN 407|Feedback System Analysis and Design|EEE",
+  "EEN 408|Feedback System Analysis and Design Lab|EEE",
+  "EEN 431|Communication Theory|EEE",
+  "EEN 432|Communication Lab|EEE",
+  "EEN 453|Power System Analysis|EEE",
+  "EEN 454|Power System Analysis Lab|EEE",
+  "ELP 005|English Lab|COMMON",
+  "EEN 413|Project Evaluation, Planning and Management|EEE",
+  "EEN 455|Power Stations|EEE",
+  "EEN 488|Thesis|EEE",
+  "EEN 490|Practicum|EEE",
+  "MEC 120|Mechanical Engineering Drawing II|MEC",
+  "MEC 140|Mechanical Engineering Drawing II|MEC",
+  "MEC 203|Basic Thermodynamics|MEC",
+  "MEC 204|Basic Thermodynamics Lab|MEC",
+  "MEC 231|Basic Mechanics I|MEC",
+  "MEC 257|Mechanics of Solid|MEC",
+  "MEC 258|Mechanics of Solid Lab|MEC",
+  "MEC 267|Fluid Mechanics I|MEC",
+  "MEC 268|Fluid Mechanics I Lab|MEC",
+  "MEC 271|Basics Mechanics II|MEC",
+  "MEC 285|Industrial Quality Control|MEC",
+  "MSE 177|Introduction to Engineering Materials|MEC",
+  "MSE 178|Engineering Materials Lab|MEC",
+  "MEC 347|Fluid Mechanics II|MEC",
+  "MEC 348|Fluid Mechanics II Lab|MEC",
+  "MEC 371|Mechanics of Machinery|MEC",
+  "MEC 391|Mechanical Design|MEC",
+  "MEC 392|Mechanical Design Lab|MEC",
+  "MEC 401|Internal Combustion Engine|MEC",
+  "MEC 402|Heat Engine Practice|MEC",
+  "MEC 403|Power Plant Engineering|MEC",
+  "MEC 404|Steam Engine Practice|MEC",
+  "MEC 423|Refrigeration and Air-conditioning|MEC",
+  "MEC 437|Turbo machinery|MEC",
+  "MEC 453|Project Evaluation, Planning and Management|MEC",
+  "MEC 457|Automobile Engineering|MEC",
+  "MEC 488|Thesis|MEC",
+  "MEC 490|Practicum Defense|MEC"
+];
+
+var COURSES = COURSE_LIST.map(function(line){
+  var p = line.split("|");
+  return { code: p[0].trim(), title: p[1].trim(), dept: p[2].trim() };
+});
+
+var FACULTY = FACULTY_LIST.map(function(line){
+  var p = line.split("|");
+  return { name: p[0].trim(), dept: p[1].trim(), desig: (p[2] || "").trim() };
+});
+
+var TEXT_FIELDS = ["expNo","expName","course","code","name","sid","section","program","teacher","tdesig"];
+var DATE_FIELDS = ["perf","sub"];
+
+function $(id){ return document.getElementById(id); }
+
+function formatDate(v){
+  if(!v) return "";
+  var s = String(v).trim();
+  var iso = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(iso){ return iso[3] + "/" + iso[2] + "/" + iso[1]; }
+  var m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+  if(m){
+    return (m[1].length < 2 ? "0" : "") + m[1] + "/" + (m[2].length < 2 ? "0" : "") + m[2] + "/" + m[3];
+  }
+  return s;
+}
+
+function setPreview(id, val){
+  var el = $("p-" + id);
+  if(val){ el.textContent = val; el.classList.remove("empty"); }
+  else   { el.textContent = "—";  el.classList.add("empty"); }
+}
+
+function selectedDeptKey(){ return $("dept").value; }
+
+function firstNameOf(full){
+  var s = (full || "").trim();
+  var prefix = /^(prof(essor)?\.?|dr\.?|drs\.?|engr\.?|mr\.?|ms\.?|mrs\.?|md\.?|wg cdr\.?)\s+/i;
+  while(prefix.test(s)){ s = s.replace(prefix, ""); }
+  return s.split(/\s+/)[0] || "";
+}
+
+function docLabels(){
+  var a = $("docType").value === "assign";
+  return {
+    title: a ? "Assignment" : "Lab Report",
+    no: a ? "Assignment No:" : "Experiment No:",
+    name: a ? "Assignment Name:" : "Experiment Name:",
+    prefix: a ? "As" : "Ex",
+    fallback: a ? "Assignment Cover Page" : "Lab Report Cover Page"
+  };
+}
+
+// Chrome uses the page title as the default PDF file name
+function updateTitle(){
+  var L = docLabels();
+  var exp = $("expNo").value.trim();
+  var first = firstNameOf($("teacher").value);
+  var parts = [];
+  if(exp) parts.push(L.prefix + (/^\d$/.test(exp) ? "0" + exp : exp));
+  if(first) parts.push(first);
+  document.title = parts.length ? parts.join(" ") : L.fallback;
+}
+
+function render(){
+  TEXT_FIELDS.forEach(function(f){ setPreview(f, $(f).value.trim()); });
+  DATE_FIELDS.forEach(function(f){ setPreview(f, formatDate($(f).value)); });
+  var dk = selectedDeptKey();
+  var dept = DEPARTMENTS.find(function(d){ return d.key === dk; });
+  setPreview("dept", dept ? dept.name : "");
+  var L = docLabels();
+  $("p-rtitle").textContent = L.title;
+  $("l-no").textContent = L.no;
+  $("l-name").textContent = L.name;
+  $("page").className = "page " + $("colorMode").value;
+  updateTitle();
+}
+
+// course code dropdown: only courses of the chosen department (+ common ones)
+function refreshCodeList(){
+  var list = $("codeList");
+  list.innerHTML = "";
+  COURSES.forEach(function(c){
+    var o = document.createElement("option");
+    o.value = c.code;
+    o.label = c.title;
+    list.appendChild(o);
+  });
+}
+
+function fillCourseFromCode(){
+  var typed = $("code").value.trim().toLowerCase().replace(/\s+/g, " ");
+  var match = COURSES.find(function(c){ return c.code.toLowerCase() === typed; });
+  if(match){ $("course").value = match.title; }
+  render();
+}
+
+// compare names ignoring titles (Dr, Prof, Md, Engr...), case and dots
+function normName(s){
+  var t = String(s || "").toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim();
+  var prefix = /^(prof(essor)?|dr|drs|engr|mr|ms|mrs|md|wg cdr)\s+/;
+  while(prefix.test(t)){ t = t.replace(prefix, ""); }
+  return t;
+}
+
+function fillDeptFromTeacher(){
+  var typed = normName($("teacher").value);
+  var keys = [];
+  FACULTY.forEach(function(f){
+    if(normName(f.name) === typed && keys.indexOf(f.dept) < 0) keys.push(f.dept);
+  });
+  // only auto-select when the name is unambiguous (same name in one department)
+  if(keys.length === 1){
+    $("dept").value = keys[0];
+    refreshCodeList();
+    var hit = FACULTY.find(function(f){ return normName(f.name) === typed; });
+    if(hit) $("tdesig").value = hit.desig;
+  }
+  render();
+}
+
+function showBox(boxId, items){
+  var box = $(boxId);
+  box.innerHTML = "";
+  items.forEach(function(it){
+    var d = document.createElement("div");
+    d.textContent = it.label;
+    if(it.sub){
+      var s = document.createElement("small");
+      s.textContent = it.sub;
+      d.appendChild(s);
+    }
+    d.addEventListener("pointerdown", function(e){
+      e.preventDefault();
+      it.pick();
+      box.innerHTML = "";
+    });
+    box.appendChild(d);
+  });
+}
+
+function codeSuggest(){
+  var q = $("code").value.trim().toLowerCase();
+  if(!q){ $("codeSug").innerHTML = ""; return; }
+  var items = COURSES.filter(function(c){
+    return c.code.toLowerCase().indexOf(q) > -1 || c.title.toLowerCase().indexOf(q) > -1;
+  }).slice(0, 10).map(function(c){
+    return {
+      label: c.code,
+      sub: c.title,
+      pick: function(){
+        $("code").value = c.code;
+        $("course").value = c.title;
+        render();
+      }
+    };
+  });
+  showBox("codeSug", items);
+}
+
+function teacherSuggest(){
+  var q = $("teacher").value.trim().toLowerCase();
+  if(!q){ $("teacherSug").innerHTML = ""; return; }
+  var items = FACULTY.filter(function(f){
+    return f.name.toLowerCase().indexOf(q) > -1;
+  }).slice(0, 10).map(function(f){
+    var d = DEPARTMENTS.find(function(x){ return x.key === f.dept; });
+    return {
+      label: f.name,
+      sub: d ? d.name : f.dept,
+      pick: function(){
+        $("teacher").value = f.name;
+        fillDeptFromTeacher();
+      }
+    };
+  });
+  showBox("teacherSug", items);
+}
+
+
+// ===== PDF export =====
+var logoInfo = { color: null, bw: null, ratio: 0.85 };
+
+function prepareLogos(){
+  var src = document.querySelector(".logo").src;
+  var img = new Image();
+  img.onload = function(){
+    logoInfo.ratio = img.naturalHeight / img.naturalWidth;
+    logoInfo.color = src;
+    try{
+      var c = document.createElement("canvas");
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      var ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      var d = ctx.getImageData(0, 0, c.width, c.height), p = d.data;
+      for(var i = 0; i < p.length; i += 4){
+        var g = 0.299 * p[i] + 0.587 * p[i+1] + 0.114 * p[i+2];
+        p[i] = p[i+1] = p[i+2] = g;
+      }
+      ctx.putImageData(d, 0, 0);
+      logoInfo.bw = c.toDataURL("image/png");
+    }catch(e){ logoInfo.bw = null; }
+  };
+  img.src = src;
+}
+
+var dlPromise = null;
+function getDownloads(){
+  if(!dlPromise){
+    dlPromise = (window.claude && window.claude.use)
+      ? Promise.resolve(window.claude.use("downloads")).catch(function(){ return null; })
+      : Promise.resolve(null);
+  }
+  return dlPromise;
+}
+
+function dash(v){ return (v && String(v).trim()) ? String(v).trim() : "\u2014"; }
+
+function buildPdf(){
+  var L = docLabels();
+  var J = window.jspdf.jsPDF;
+  var doc = new J({ unit: "mm", format: "a4" });
+  var bw = $("colorMode").value === "bw";
+  var W = 210, cx = 105, M = 22, inner = W - 2 * M;
+  var ink = bw ? [0, 0, 0] : [30, 58, 138];
+  var txt = [17, 17, 17];
+
+  var logo = (bw && logoInfo.bw) ? logoInfo.bw : logoInfo.color;
+  var fmt = (bw && logoInfo.bw) ? "PNG" : "JPEG";
+  var lw = 30, lh = lw * logoInfo.ratio;
+  if(logo) doc.addImage(logo, fmt, cx - lw / 2, 18, lw, lh);
+
+  var y = 18 + lh + 8;
+  doc.setFont("times", "bold"); doc.setFontSize(12); doc.setTextColor(ink[0], ink[1], ink[2]);
+  doc.splitTextToSize("IUBAT - International University of Business Agriculture and Technology", 140)
+    .forEach(function(l){ doc.text(l, cx, y, { align: "center" }); y += 6; });
+  y += 6;
+  doc.setFontSize(15);
+  doc.text(L.title, cx, y, { align: "center" });
+  y += 12;
+
+  doc.setTextColor(txt[0], txt[1], txt[2]);
+
+  function leftPair(label, value, yy){
+    doc.setFont("times", "bold"); doc.setFontSize(12);
+    doc.text(label, M, yy);
+    var lwid = doc.getTextWidth(label + " ");
+    doc.setFont("times", "normal");
+    var lines = doc.splitTextToSize(dash(value), inner - lwid);
+    lines.forEach(function(l, i){ doc.text(l, M + lwid, yy + 6 * i); });
+    return yy + 6 * lines.length + 1;
+  }
+
+  function centerPair(label, value, yy){
+    doc.setFont("times", "bold"); doc.setFontSize(12);
+    var l = label + " ";
+    var lwid = doc.getTextWidth(l);
+    doc.setFont("times", "normal");
+    var v = dash(value);
+    var vwid = doc.getTextWidth(v);
+    var x = cx - (lwid + vwid) / 2;
+    doc.setFont("times", "bold"); doc.text(l, x, yy);
+    doc.setFont("times", "normal"); doc.text(v, x + lwid, yy);
+    return yy + 7;
+  }
+
+  y = leftPair(L.no, $("expNo").value, y);
+  y = leftPair(L.name, $("expName").value, y);
+  y += 4;
+  y = centerPair("Course Title:", $("course").value, y);
+  y = centerPair("Course Code:", $("code").value, y);
+  y += 8;
+
+  function centerHead(text, yy){
+    doc.setFont("times", "bold"); doc.setFontSize(12);
+    doc.text(text, cx, yy, { align: "center" });
+    return yy + 7;
+  }
+  function centerLine(label, value, yy){
+    doc.setFont("times", "normal"); doc.setFontSize(12);
+    var s = (label ? label + " " : "") + dash(value);
+    doc.text(s, cx, yy, { align: "center" });
+    return yy + 6;
+  }
+
+  y = centerHead("Submitted By:", y);
+  y = centerLine("Name:", $("name").value, y);
+  y = centerLine("ID:", $("sid").value, y);
+  y = centerLine("Section:", $("section").value, y);
+  y = centerLine("Program:", $("program").value, y);
+  y += 6;
+
+  var dk = $("dept").value;
+  var dept = DEPARTMENTS.find(function(d){ return d.key === dk; });
+  y = centerHead("Submitted To:", y);
+  y = centerLine("", $("teacher").value, y);
+  y = centerLine("", $("tdesig").value, y);
+  y = centerLine("", dept ? dept.name : "", y);
+
+  var dateY = 252;
+  doc.setFont("times", "bold"); doc.setFontSize(12);
+  doc.text("Date of Performance:", M, dateY);
+  doc.setFont("times", "normal");
+  doc.text(dash(formatDate($("perf").value)), M + doc.getTextWidth("Date of Performance: "), dateY);
+  doc.setFont("times", "bold");
+  doc.text("Date of Submission:", M, dateY + 7);
+  doc.setFont("times", "normal");
+  doc.text(dash(formatDate($("sub").value)), M + doc.getTextWidth("Date of Submission: "), dateY + 7);
+
+  return doc;
+}
+
+function exportPdf(){
+  if(!window.jspdf){ window.print(); return; }
+  var fname = (document.title || "Lab Report Cover Page") + ".pdf";
+  var doc = buildPdf();
+  var blob = doc.output("blob");
+  getDownloads().then(function(dl){
+    if(!dl) throw { code: "unavailable" };
+    return dl.save({ filename: fname, data: blob });
+  }).catch(function(err){
+    if(err && err.code === "declined") return;
+    try{ doc.save(fname); }catch(e){ window.print(); }
+  });
+}
+
+function init(){
+  FACULTY.forEach(function(f){
+    var o = document.createElement("option");
+    o.value = f.name;
+    var d = DEPARTMENTS.find(function(x){ return x.key === f.dept; });
+    o.label = d ? d.name : f.dept;
+    $("teacherList").appendChild(o);
+  });
+
+  var first = new Option("-- Select department --", "");
+  $("dept").add(first);
+  DEPARTMENTS.forEach(function(d){ $("dept").add(new Option(d.name, d.key)); });
+
+  refreshCodeList();
+
+  // attach preview updates to every field explicitly
+  ["colorMode","dept","expNo","expName","perf","sub","name","sid","section","program","teacher","tdesig","course","code"].forEach(function(id){
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  $("dept").addEventListener("change", function(){ refreshCodeList(); render(); });
+  $("code").addEventListener("input", fillCourseFromCode);
+  $("code").addEventListener("change", fillCourseFromCode);
+  $("code").addEventListener("input", codeSuggest);
+  $("teacher").addEventListener("input", teacherSuggest);
+  $("teacher").addEventListener("input", fillDeptFromTeacher);
+  $("teacher").addEventListener("change", fillDeptFromTeacher);
+
+  $("printBtn").addEventListener("click", exportPdf);
+  document.querySelectorAll(".dbtn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var p = $(btn.getAttribute("data-pick"));
+      try{ if(p.showPicker){ p.showPicker(); return; } }catch(e){}
+      p.focus(); p.click();
+    });
+  });
+  document.querySelectorAll(".pick").forEach(function(p){
+    p.addEventListener("click", function(){
+      try{ if(p.showPicker) p.showPicker(); }catch(e){}
+    });
+    p.addEventListener("change", function(){
+      var iso = p.value; // yyyy-mm-dd
+      if(!iso) return;
+      var a = iso.split("-");
+      $(p.getAttribute("data-target")).value = a[2] + "/" + a[1] + "/" + a[0];
+      render();
+    });
+  });
+  prepareLogos();
+  getDownloads();
+  $("resetBtn").addEventListener("click", function(){
+    TEXT_FIELDS.concat(DATE_FIELDS).forEach(function(f){ $(f).value = ""; });
+    $("dept").value = "";
+    refreshCodeList();
+    render();
+  });
+
+  render();
+}
+
+init();
+</script>
+</body>
+</html>
