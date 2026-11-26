@@ -12,6 +12,7 @@
 body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text);padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
 .wrap{max-width:1100px;margin:0 auto;display:grid;gap:16px;grid-template-columns:1fr}
 @media(min-width:900px){.wrap{grid-template-columns:360px 1fr}}
+.credit{max-width:1100px;margin:18px auto 4px;text-align:center;color:var(--muted);font-size:.72rem;letter-spacing:.02em}
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
 h1{font-size:1.15rem;margin:0 0 4px}
 .sub{color:var(--muted);font-size:.85rem;margin:0 0 8px}
@@ -57,6 +58,7 @@ button.ghost{background:transparent;color:var(--accent);border:1px solid var(--a
 @media print{
   body{background:#fff;padding:0}
   .controls{display:none!important}
+  .credit{display:none}
   .wrap{display:block;max-width:none}
   .page{width:210mm;height:297mm;max-width:none;aspect-ratio:auto;box-shadow:none;margin:0;padding:20mm 22mm;font-size:12pt}
   .logo{width:28mm}
@@ -207,6 +209,7 @@ button.ghost{background:transparent;color:var(--accent);border:1px solid var(--a
   </div>
 
 </div>
+<footer class="credit">Create by MD RASHED MIA</footer>
 
 <script>
 /* ===== DATA ===== */
