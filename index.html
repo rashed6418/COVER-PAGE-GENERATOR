@@ -930,13 +930,17 @@ function buildPdf(){
 
   var dateY = 252;
   doc.setFont("times", "bold"); doc.setFontSize(12);
-  doc.text("Date of Performance:", M, dateY);
+  var perfLabel = "Date of Performance: ";
+  doc.text(perfLabel, M, dateY);
+  var perfLabelWidth = doc.getTextWidth(perfLabel);
   doc.setFont("times", "normal");
-  doc.text(dash(formatDate($("perf").value)), M + doc.getTextWidth("Date of Performance: "), dateY);
+  doc.text(dash(formatDate($("perf").value)), M + perfLabelWidth, dateY);
   doc.setFont("times", "bold");
-  doc.text("Date of Submission:", M, dateY + 7);
+  var subLabel = "Date of Submission: ";
+  doc.text(subLabel, M, dateY + 7);
+  var subLabelWidth = doc.getTextWidth(subLabel);
   doc.setFont("times", "normal");
-  doc.text(dash(formatDate($("sub").value)), M + doc.getTextWidth("Date of Submission: "), dateY + 7);
+  doc.text(dash(formatDate($("sub").value)), M + subLabelWidth, dateY + 7);
 
   return doc;
 }
