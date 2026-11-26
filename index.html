@@ -111,9 +111,7 @@ button.ghost{background:transparent;color:var(--accent);border:1px solid var(--a
       <option value="bw">Black &amp; White</option>
     </select>
 
-    <h2>Department &amp; Course</h2>
-    <label for="dept">Department</label>
-    <select id="dept"></select>
+    <h2>Course</h2>
     <label for="code">Course code (type to search)</label>
     <input id="code" placeholder="e.g. MEC 391" autocomplete="off">
     <div id="codeSug" class="sug"></div>
@@ -163,9 +161,11 @@ button.ghost{background:transparent;color:var(--accent);border:1px solid var(--a
     <input id="teacher" placeholder="Type a name to see suggestions" autocomplete="off">
     <div id="teacherSug" class="sug"></div>
     <datalist id="teacherList"></datalist>
-    <div class="hint">Department and designation fill in when you pick a name. You can edit them.</div>
     <label for="tdesig">Designation</label>
     <input id="tdesig" placeholder="Designation (auto-filled)">
+    <label for="dept">Department</label>
+    <select id="dept"></select>
+    <div class="hint">Department and designation fill in when you pick a name. You can edit them.</div>
 
     <button id="printBtn">Save as PDF</button>
     <button id="resetBtn" class="ghost">Reset</button>
@@ -443,6 +443,7 @@ var FACULTY_LIST = [
   "Mst. Ummey Habiba Musfika|PHY|Lecturer",
   "Mohaiminul Islam Nayeem|PHY|Lecturer",
   "Tamal Chakrabarty|PHY|Lecturer",
+  "Md. Mahmudul Hasan Biplop|PHY|Lecturer",
 
   "Dr Md Harun Ur Rashid|CHM|Professor & Coordinator",
   "Prof Dr. Md Wahab Khan|CHM|Professor",
